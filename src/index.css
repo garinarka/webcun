@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 348 47% 94%;
+    --foreground: 0 0% 29%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 29%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 29%;
+    --primary: 348 47% 85%;
+    --primary-foreground: 0 0% 29%;
+    --secondary: 348 30% 90%;
+    --secondary-foreground: 0 0% 29%;
+    --muted: 348 20% 92%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 348 60% 75%;
+    --accent-foreground: 0 0% 29%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 348 30% 85%;
+    --input: 348 30% 90%;
+    --ring: 348 60% 75%;
+    --radius: 0.625rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-pink-300 text-scrapbook-text font-sans antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  /* Scrapbook paper card style */
+  .scrapbook-card {
+    @apply bg-white rounded-lg shadow-scrapbook p-6;
+    transform: rotate(var(--rotation, 0deg));
+    transition: all 0.3s ease;
+  }
+  
+  .scrapbook-card:hover {
+    @apply shadow-scrapbook-hover;
+    transform: rotate(0deg) scale(1.02);
+  }
+
+  /* Polaroid photo style */
+  .polaroid {
+    @apply bg-white p-3 pb-12 shadow-scrapbook;
+    transform: rotate(var(--rotation, 0deg));
+    transition: all 0.3s ease;
+  }
+  
+  .polaroid:hover {
+    @apply shadow-scrapbook-hover;
+    transform: rotate(0deg) scale(1.05);
+    z-index: 50;
+  }
+
+  /* Handwritten text */
+  .handwritten {
+    @apply font-cursive;
+  }
+
+  /* Section base styles */
+  .section {
+    @apply min-h-screen w-full flex flex-col items-center justify-center relative;
+    scroll-snap-align: start;
+  }
+
+  /* Navigation buttons */
+  .nav-button {
+    @apply px-6 py-3 bg-pink-400 text-white rounded-full font-medium shadow-scrapbook transition-all duration-300;
+  }
+  
+  .nav-button:hover {
+    @apply bg-pink-500 shadow-scrapbook-hover scale-105;
+  }
+
+  /* Floating decoration */
+  .floating-heart {
+    @apply absolute text-pink-400 opacity-60;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Torn paper edge effect */
+  .torn-edge-bottom {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60'%3E%3Cpath d='M0,0 Q50,30 100,20 T200,25 T300,15 T400,30 T500,20 T600,25 T700,15 T800,30 T900,20 T1000,25 T1100,15 T1200,30 L1200,60 L0,60 Z' fill='white'/%3E%3C/svg%3E");
+    mask-repeat: repeat-x;
+    mask-position: bottom;
+    mask-size: 1200px 60px;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-pink-200;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-pink-400 rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-pink-500;
+  }
+
+  /* Lightbox overlay */
+  .lightbox-overlay {
+    @apply fixed inset-0 bg-black/80 z-50 flex items-center justify-center;
+    backdrop-filter: blur(5px);
+  }
+
+  /* Modal styles */
+  .modal-content {
+    @apply bg-white rounded-xl p-6 max-w-lg w-full mx-4 shadow-2xl;
+    animation: fade-in-up 0.3s ease-out;
+  }
+
+  /* Quote card */
+  .quote-card {
+    @apply bg-white/90 backdrop-blur-sm p-4 rounded-lg shadow-scrapbook cursor-pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .quote-card:hover {
+    @apply shadow-scrapbook-hover scale-105 bg-white;
+  }
+
+  /* Envelope styles */
+  .envelope {
+    @apply relative cursor-pointer transition-transform duration-300;
+  }
+  
+  .envelope:hover {
+    transform: scale(1.05);
+  }
+
+  /* Music player styles */
+  .music-item {
+    @apply flex items-center gap-4 p-4 bg-white rounded-lg shadow-scrapbook transition-all duration-300;
+  }
+  
+  .music-item:hover {
+    @apply shadow-scrapbook-hover scale-[1.02];
+  }
+
+  /* Reason card */
+  .reason-card {
+    @apply bg-white p-6 rounded-lg shadow-scrapbook;
+    transform: rotate(var(--rotation, -2deg));
+  }
+
+  /* Joke bubble */
+  .joke-bubble {
+    @apply bg-white px-4 py-3 rounded-2xl shadow-scrapbook relative;
+  }
+  
+  .joke-bubble::after {
+    content: '';
+    @apply absolute w-4 h-4 bg-white rotate-45;
+    bottom: -8px;
+    left: 20px;
+  }
+}
+
+@layer utilities {
+  .text-shadow-scrapbook {
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+  }
+  
+  .rotate-random {
+    transform: rotate(var(--rotation, 0deg));
+  }
+}
